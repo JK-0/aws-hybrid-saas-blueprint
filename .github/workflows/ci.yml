@@ -1,0 +1,35 @@
+# Checks only. This repository never deploys, and needs no AWS credentials.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [plan, validation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -input=false -lockfile=readonly
+      - run: terraform validate
+      - run: terraform test -filter=tests/${{ matrix.test }}.tftest.hcl
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/authorizer.test.mjs
+      - run: shellcheck scripts/*.sh

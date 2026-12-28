@@ -1,0 +1,11 @@
+# Create the bucket with ./bootstrap, copy this file to backend.tf, set the
+# bucket name, then run: terraform init -migrate-state
+terraform {
+  backend "s3" {
+    bucket       = "CHANGE-ME-terraform-state"
+    key          = "hybrid-saas/terraform.tfstate"
+    region       = "eu-west-3"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

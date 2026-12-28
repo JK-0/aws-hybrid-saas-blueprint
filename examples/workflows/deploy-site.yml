@@ -1,0 +1,42 @@
+# Copy to .github/workflows/ in the frontend repository. Branch "staging"
+# deploys staging, branch "main" deploys production.
+# Each GitHub Environment (staging, production) needs these variables:
+#   AWS_REGION, AWS_DEPLOY_ROLE_ARN, FUNCTION_NAME
+name: Deploy site
+
+on:
+  push:
+    branches: [staging, main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-site-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Must leave a Lambda-ready bundle in dist/, with index.mjs exporting "handler".
+      - run: npm run build
+      - run: cd dist && zip -qr ../site.zip .
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Update the function
+        run: |
+          aws lambda update-function-code --function-name "$FUNCTION_NAME" --zip-file fileb://site.zip --no-cli-pager
+          aws lambda wait function-updated --function-name "$FUNCTION_NAME"
+        env:
+          FUNCTION_NAME: ${{ vars.FUNCTION_NAME }}

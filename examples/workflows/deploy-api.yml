@@ -1,0 +1,38 @@
+# Copy to .github/workflows/ in the API repository, with scripts/ssm-deploy.sh.
+# Each GitHub Environment (staging, production) needs these variables:
+#   AWS_REGION, AWS_DEPLOY_ROLE_ARN, INSTANCE_ID, API_URL
+name: Deploy API
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    strategy:
+      max-parallel: 1 # Staging first. A failure stops production.
+      matrix:
+        environment: [staging, production]
+    runs-on: ubuntu-latest
+    environment: ${{ matrix.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: scripts/ssm-deploy.sh "$INSTANCE_ID" "$GITHUB_SHA"
+        env:
+          INSTANCE_ID: ${{ vars.INSTANCE_ID }}
+      - name: Check the API through the load balancer
+        run: curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 5 "$API_URL/health/"
+        env:
+          API_URL: ${{ vars.API_URL }}

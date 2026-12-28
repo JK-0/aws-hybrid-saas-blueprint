@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" font-family="Helvetica, Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif" role="img" aria-label="Architecture: Route 53 sends site hostnames to API Gateway and Lambda, and API hostnames to a load balancer, an EC2 server and RDS PostgreSQL"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#475569"/></marker></defs><rect width="1200" height="860" fill="#ffffff"/><rect x="480" y="20" width="240" height="50" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/><text x="600.0" y="42.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">Users</text>
+<text x="600.0" y="59.0" font-size="12" text-anchor="middle" fill="#334155">browsers and API clients</text>
+<rect x="430" y="110" width="340" height="54" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><text x="600.0" y="134.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">Route 53 + ACM</text>
+<text x="600.0" y="151.0" font-size="12" text-anchor="middle" fill="#334155">DNS, one certificate for the domain and *.domain</text>
+<polyline points="600,70 600,110" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="30" y="200" width="1140" height="540" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><text x="44" y="223" font-size="13" font-weight="700" fill="#475569">AWS region</text>
+<rect x="50" y="235" width="480" height="370" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="64" y="258" font-size="13" font-weight="700" fill="#475569">Serverless tier</text>
+<rect x="75" y="275" width="300" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="225.0" y="303.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">API Gateway HTTP API</text>
+<text x="225.0" y="320.0" font-size="12" text-anchor="middle" fill="#334155">custom domains, throttling</text>
+<rect x="400" y="275" width="110" height="62" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/><text x="455.0" y="303.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">IP allowlist</text>
+<text x="455.0" y="320.0" font-size="12" text-anchor="middle" fill="#334155">authorizer</text>
+<rect x="75" y="390" width="300" height="72" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text x="225.0" y="415.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">Lambda SSR frontends</text>
+<text x="225.0" y="432.0" font-size="12" text-anchor="middle" fill="#334155">marketing + app, production + staging</text>
+<text x="225.0" y="449.0" font-size="12" text-anchor="middle" fill="#334155">scales to zero, concurrency capped</text>
+<rect x="75" y="515" width="180" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="165.0" y="543.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">Secrets Manager</text>
+<text x="165.0" y="560.0" font-size="12" text-anchor="middle" fill="#334155">runtime secrets</text>
+<rect x="275" y="515" width="235" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="392.5" y="543.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">SSM Parameter Store</text>
+<text x="392.5" y="560.0" font-size="12" text-anchor="middle" fill="#334155">allowed IP addresses</text>
+<polyline points="500,164 500,185 225,185 225,275" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="330" y="180" font-size="12" text-anchor="middle" fill="#334155">site hostnames</text>
+<polyline points="375,306 400,306" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="225,337 225,390" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="235" y="368" font-size="12" text-anchor="start" fill="#334155">allowed requests</text>
+<polyline points="165,462 165,515" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="455,337 455,515" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="550" y="235" width="600" height="370" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="564" y="258" font-size="13" font-weight="700" fill="#475569">Stateful tier</text>
+<rect x="570" y="268" width="560" height="205" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray='6 5'/><text x="584" y="291" font-size="13" font-weight="700" fill="#475569">VPC public subnets</text>
+<rect x="590" y="300" width="240" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="710.0" y="328.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">Load balancer</text>
+<text x="710.0" y="345.0" font-size="12" text-anchor="middle" fill="#334155">one per environment, TLS 1.3</text>
+<rect x="870" y="285" width="240" height="175" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text x="990.0" y="329.5" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">EC2 server</text>
+<text x="990.0" y="346.5" font-size="12" text-anchor="middle" fill="#334155">one per environment</text>
+<text x="990.0" y="363.5" font-size="12" text-anchor="middle" fill="#334155">nginx</text>
+<text x="990.0" y="380.5" font-size="12" text-anchor="middle" fill="#334155">ASGI app, WebSockets</text>
+<text x="990.0" y="397.5" font-size="12" text-anchor="middle" fill="#334155">background worker + scheduler</text>
+<text x="990.0" y="414.5" font-size="12" text-anchor="middle" fill="#334155">Redis (queue and cache)</text>
+<text x="990.0" y="431.5" font-size="12" text-anchor="middle" fill="#334155">fixed outbound IP</text>
+<polyline points="765,164 765,300" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="775" y="190" font-size="12" text-anchor="start" fill="#334155">API hostnames</text>
+<polyline points="830,331 870,331" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="849" y="322" font-size="12" text-anchor="middle" fill="#334155">:80</text>
+<rect x="850" y="485" width="280" height="108" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray='6 5'/><text x="864" y="508" font-size="13" font-weight="700" fill="#475569">Isolated subnets</text>
+<rect x="870" y="517" width="240" height="64" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="990.0" y="546.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">RDS PostgreSQL</text>
+<text x="990.0" y="563.0" font-size="12" text-anchor="middle" fill="#334155">one database per environment</text>
+<polyline points="1050,460 1050,517" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1058" y="479" font-size="12" text-anchor="start" fill="#334155">:5432</text>
+<rect x="590" y="517" width="240" height="64" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="710.0" y="546.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">S3 media + SES email</text>
+<text x="710.0" y="563.0" font-size="12" text-anchor="middle" fill="#334155">reached with the instance role</text>
+<polyline points="870,421 710,421 710,517" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="720" y="503" font-size="12" text-anchor="start" fill="#334155">HTTPS</text>
+<rect x="50" y="622" width="1100" height="102" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="64" y="645" font-size="13" font-weight="700" fill="#475569">Operations</text>
+<rect x="70" y="652" width="250" height="58" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/><text x="195.0" y="678.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">CloudWatch</text>
+<text x="195.0" y="695.0" font-size="12" text-anchor="middle" fill="#334155">logs, metrics, alarms</text>
+<rect x="345" y="652" width="190" height="58" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/><text x="440.0" y="678.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">SNS</text>
+<text x="440.0" y="695.0" font-size="12" text-anchor="middle" fill="#334155">email alerts</text>
+<rect x="560" y="652" width="190" height="58" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/><text x="655.0" y="678.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">AWS Budgets</text>
+<text x="655.0" y="695.0" font-size="12" text-anchor="middle" fill="#334155">spend by project tag</text>
+<rect x="775" y="652" width="165" height="58" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/><text x="857.5" y="678.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">EBS snapshots</text>
+<text x="857.5" y="695.0" font-size="12" text-anchor="middle" fill="#334155">daily, kept 7 days</text>
+<rect x="965" y="652" width="165" height="58" rx="8" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/><text x="1047.5" y="678.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">Uptime check</text>
+<text x="1047.5" y="695.0" font-size="12" text-anchor="middle" fill="#334155">from outside AWS</text>
+<polyline points="320,681 345,681" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="560,681 535,681" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="200" y="785" width="220" height="54" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/><text x="310.0" y="809.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">GitHub Actions</text>
+<text x="310.0" y="826.0" font-size="12" text-anchor="middle" fill="#334155">no stored AWS keys</text>
+<rect x="500" y="785" width="220" height="54" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><text x="610.0" y="809.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">IAM deploy roles</text>
+<text x="610.0" y="826.0" font-size="12" text-anchor="middle" fill="#334155">OIDC, one per environment</text>
+<rect x="800" y="785" width="290" height="54" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text x="945.0" y="809.0" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">Deploy</text>
+<text x="945.0" y="826.0" font-size="12" text-anchor="middle" fill="#334155">Lambda code update, or SSM command</text>
+<polyline points="420,812 500,812" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="460" y="804" font-size="12" text-anchor="middle" fill="#334155">OIDC</text>
+<polyline points="720,812 800,812" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/>
+<polyline points="945,785 945,740" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#a)"/></svg>
