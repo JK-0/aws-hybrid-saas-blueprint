@@ -1,12 +1,17 @@
 # AWS hybrid SaaS blueprint
 
+[![CI](https://github.com/JK-0/aws-hybrid-saas-blueprint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JK-0/aws-hybrid-saas-blueprint/actions/workflows/ci.yml)
+[![Terraform 1.10+](https://img.shields.io/badge/Terraform-1.10%2B-844FBA?logo=terraform&logoColor=white)](versions.tf)
+[![AWS provider 6.x](https://img.shields.io/badge/AWS_provider-6.x-FF9900)](versions.tf)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+
 [Architecture](docs/architecture.md) · [Operations](docs/operations.md) · [Examples](examples/)
 
 Terraform for a small SaaS product on AWS. The API runs on a server, because it needs WebSockets, background jobs and requests that last minutes. The websites run on Lambda, because their traffic comes and goes. Production and staging come from the same code.
 
 ![Architecture diagram](docs/images/architecture.svg)
 
-The design comes from a production platform I designed. This repository is a generalised rewrite of it: all names, domains and addresses are examples.
+I designed this architecture for a real project, where it runs in production. This repository is a generalised version: all names, domains and addresses are examples.
 
 ## What you get
 
@@ -109,4 +114,8 @@ terraform init && terraform test
 node --test tests/authorizer.test.mjs   # Node.js 22.15 or later
 ```
 
-The Terraform tests plan the whole stack against mocked AWS providers, so they need no account. They don't prove that AWS accepts every setting: this generalised version has been planned that way but not yet applied to a real account.
+The Terraform tests plan the whole stack against mocked AWS providers, so they need no account and create nothing.
+
+## License
+
+[MIT](LICENSE)
